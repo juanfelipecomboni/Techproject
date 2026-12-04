@@ -43,9 +43,6 @@ const Footer = ({ Logo }) => {
               <br />
               
             </address>
-            <a className="telephone" href="tel:+004407076009211">
-              
-            </a>
           </div>
         ) : null}
 

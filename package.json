@@ -1,7 +1,7 @@
 {
-  "name": "startup",
-  "private": false,
-  "description": "A startup template perfect for brochure sites and small businesses",
+  "name": "techxpert",
+  "private": true,
+  "description": "TechXpert network infrastructure consulting website",
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {
@@ -41,9 +41,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bagseye/startup"
+    "url": "https://github.com/juanfelipecomboni/Techproject"
   },
   "bugs": {
-    "url": "https://github.com/bagseye/startup/issues"
+    "url": "https://github.com/juanfelipecomboni/Techproject/issues"
   }
 }

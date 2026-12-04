@@ -46,7 +46,7 @@ const Banner = () => {
             variants={variants}
             transition={{ ease: "easeOut", duration: 0.8, delay: 1 }}
           >
-            Welcome to <span>Tech Xpert</span>
+            <span>TechXpert</span> Network Architecture
           </motion.h1>
           <motion.p
             initial="hidden"
@@ -54,7 +54,7 @@ const Banner = () => {
             variants={variants}
             transition={{ ease: "easeOut", duration: 0.8, delay: 1.5 }}
           >
-            Here to help you find the best solution to your technology needs. Including installation, repair <span>&#38;</span> troubleshooting all types of issues on computer and servers. 
+            Network infrastructure architecture, firewall security and cloud migrations for businesses that can't afford downtime.
           </motion.p>
           <Link to="about" smooth={true} duration={500}>
             <span className="sr-only">Jump to about</span>
