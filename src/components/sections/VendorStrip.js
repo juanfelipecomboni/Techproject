@@ -13,7 +13,7 @@ const VendorStrip = ({ label = "Works with", vendors }) => (
 )
 
 const Strip = styled.section`
-  background: var(--paper-alt);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 
   .row {
@@ -26,7 +26,7 @@ const Strip = styled.section`
     padding-bottom: 26px;
     font-family: var(--mono);
     font-size: 0.875rem;
-    color: #44546a;
+    color: var(--muted);
   }
 
   @media (max-width: 700px) {

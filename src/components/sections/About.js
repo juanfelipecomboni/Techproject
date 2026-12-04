@@ -24,7 +24,7 @@ const About = ({ id, eyebrow, title, children, facts }) => (
 
 const Section = styled.section`
   padding: 88px 0;
-  background: var(--paper-alt);
+  background: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 
@@ -55,7 +55,7 @@ const Section = styled.section`
     flex: 1 1 320px;
     min-width: 0;
     margin: 0;
-    background: var(--paper);
+    background: var(--card);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
     padding: 8px 24px;

@@ -2,6 +2,7 @@ import React, { useState } from "react"
 import styled from "styled-components"
 import { mainMenuItems } from "../constants/links"
 import brand from "../constants/brand"
+import ThemeToggle from "./ThemeToggle"
 
 const Navbar = ({ Logo }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -14,6 +15,8 @@ const Navbar = ({ Logo }) => {
           <img src={Logo} alt={`${brand.name} home`} width="150" height="38" />
         </a>
 
+        <div className="right">
+        <ThemeToggle />
         <button
           className={isOpen ? "toggle open" : "toggle"}
           type="button"
@@ -26,6 +29,7 @@ const Navbar = ({ Logo }) => {
           <span></span>
           <span></span>
         </button>
+        </div>
 
         <ul id="main-nav" className={isOpen ? "links show" : "links"}>
           {mainMenuItems.map(item => (
@@ -50,7 +54,7 @@ const NavStyles = styled.header`
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 
   .bar {
@@ -65,6 +69,15 @@ const NavStyles = styled.header`
     display: block;
     width: 150px;
     height: auto;
+    filter: var(--logo-filter);
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    order: 3;
+    margin-left: 20px;
   }
 
   .links {
@@ -79,7 +92,7 @@ const NavStyles = styled.header`
       color: var(--ink);
       text-decoration: none;
       font-size: 0.9375rem;
-      &:hover { color: var(--blue); }
+      &:hover { color: var(--accent); }
     }
   }
 
@@ -107,6 +120,7 @@ const NavStyles = styled.header`
 
   @media (max-width: 860px) {
     .toggle { display: block; }
+    .right { margin-left: 0; }
 
     .links {
       display: none;
@@ -117,7 +131,7 @@ const NavStyles = styled.header`
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      background: var(--paper);
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
       padding: 8px 24px 20px;
 

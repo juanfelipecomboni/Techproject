@@ -86,6 +86,7 @@ const ContactWrapper = styled.section`
     min-width: 0;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius);
+    background: var(--card);
     padding: 28px;
   }
 
@@ -115,15 +116,15 @@ const ContactWrapper = styled.section`
     font: inherit;
     font-size: 1rem;
     color: var(--ink);
-    background: var(--paper);
+    background: var(--input-bg);
     border: 1px solid var(--line-strong);
     border-radius: 4px;
     padding: 12px 14px;
 
     &:focus {
-      border-color: var(--blue);
+      border-color: var(--accent);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.15);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
   }
 

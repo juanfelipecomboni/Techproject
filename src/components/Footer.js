@@ -50,7 +50,7 @@ const FooterStyles = styled.footer`
     color: var(--muted);
     font-size: 1.25rem;
     display: inline-flex;
-    &:hover { color: var(--blue); }
+    &:hover { color: var(--accent); }
   }
 
   .lang {

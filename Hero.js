@@ -1,13 +1,16 @@
 import React from "react"
 import styled from "styled-components"
-import Topology from "./Topology"
+import StatusPanel from "./StatusPanel"
 
-// Homepage hero on a blueprint grid. Copy comes in via props.
+// Homepage hero. Copy comes in via props.
 const Hero = ({ eyebrow, title, lead, primaryCta, secondaryCta }) => (
   <HeroStyles>
     <div className="container inner">
       <div className="copy">
-        <p className="eyebrow">{eyebrow}</p>
+        <p className="chip">
+          <span className="dot" aria-hidden="true"></span>
+          {eyebrow}
+        </p>
         <h1>{title}</h1>
         <p className="lead">{lead}</p>
         <div className="actions">
@@ -21,36 +24,47 @@ const Hero = ({ eyebrow, title, lead, primaryCta, secondaryCta }) => (
           )}
         </div>
       </div>
-      <div className="diagram">
-        <Topology />
+      <div className="panel">
+        <StatusPanel />
       </div>
     </div>
   </HeroStyles>
 )
 
 const HeroStyles = styled.section`
-  border-bottom: 1px solid var(--line);
-  background-color: var(--paper);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-
   .inner {
     display: flex;
     flex-wrap: wrap;
     gap: 48px;
     align-items: center;
-    padding-top: 88px;
-    padding-bottom: 96px;
+    padding-top: 96px;
+    padding-bottom: 88px;
   }
 
   .copy {
-    flex: 1 1 520px;
+    flex: 1 1 540px;
     min-width: 0;
   }
 
-  .eyebrow {
-    margin-bottom: 20px;
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--accent);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    padding: 7px 12px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
   h1 {
@@ -59,7 +73,6 @@ const HeroStyles = styled.section`
 
   .lead {
     font-size: 1.1875rem;
-    line-height: 1.55;
     max-width: 560px;
     margin-bottom: 32px;
   }
@@ -70,7 +83,7 @@ const HeroStyles = styled.section`
     gap: 14px;
   }
 
-  .diagram {
+  .panel {
     flex: 1 1 360px;
     min-width: 0;
   }

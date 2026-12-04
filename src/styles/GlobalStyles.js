@@ -2,25 +2,61 @@ import { createGlobalStyle } from "styled-components"
 
 // Blueprint theme tokens. Change colors and fonts here, not in components.
 const GlobalStyles = createGlobalStyle`
+  /* Night Ops theme. Dark is the default; html[data-theme="light"] switches.
+     Change colors here, not in components. */
   :root {
-    --ink: #0B1F3A;          /* headings, dark sections */
-    --body: #3A4A60;         /* paragraph text */
-    --muted: #5A6B82;        /* labels, footer */
-    --line: #DCE2EA;         /* section dividers */
-    --line-strong: #C9D2DE;  /* card borders */
-    --paper: #FFFFFF;
-    --paper-alt: #F6F8FB;
-    --grid: #E3E8F0;         /* blueprint grid lines */
-    --blue: #1F5FD6;         /* primary actions, links */
-    --blue-dark: #174BAD;
-    --orange: #C2410C;       /* accent, AA-safe on white */
-    --on-dark: #B9C6D8;      /* body text on navy */
+    color-scheme: dark;
+    --bg: #0D141C;            /* page background */
+    --surface: #101922;       /* strips, alternate sections */
+    --card: #131D28;          /* cards, panels */
+    --line: #1E2A37;          /* section dividers */
+    --line-strong: #22303F;   /* card borders */
+    --ink: #FFFFFF;           /* headings */
+    --body: #A9B6C4;          /* paragraph text */
+    --muted: #8FA0B2;         /* labels, footer */
+    --accent: #2BC4B0;        /* buttons, links, highlights */
+    --accent-hover: #5ED6C6;
+    --on-accent: #06221E;     /* text on accent buttons */
+    --amber: #F0A13C;         /* status / warning accent */
+    --chip-bg: #0F2427;
+    --chip-border: #1F4A47;
+    --band-bg: #12302D;       /* call-to-action band */
+    --band-border: #1F4A47;
+    --band-text: #B4D9D3;
+    --input-bg: #0D141C;
+    --focus-ring: rgba(43, 196, 176, 0.3);
+    --logo-filter: invert(1) hue-rotate(180deg); /* black logo -> white */
 
-    --sans: "IBM Plex Sans", system-ui, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --sans: "Inter", system-ui, sans-serif;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
 
-    --radius: 6px;
+    --radius: 12px;
     --container: 1160px;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --surface: #F4F7F9;
+    --card: #FFFFFF;
+    --line: #E2E8EE;
+    --line-strong: #CBD5DF;
+    --ink: #0D141C;
+    --body: #3D4B5A;
+    --muted: #5A6878;
+    --accent: #0F766E;
+    --accent-hover: #115E59;
+    --on-accent: #FFFFFF;
+    --amber: #B45309;
+    --chip-bg: #E6F4F1;
+    --chip-border: #B7E0D9;
+    --band-bg: #E6F4F1;
+    --band-border: #B7E0D9;
+    --band-text: #2F5550;
+    --input-bg: #FFFFFF;
+    --focus-ring: rgba(15, 118, 110, 0.2);
+    --logo-filter: none;
   }
 
   * {
@@ -36,12 +72,13 @@ const GlobalStyles = createGlobalStyle`
     margin: 0;
     font-family: var(--sans);
     color: var(--ink);
-    background: var(--paper);
+    background: var(--bg);
+    transition: background-color 0.2s, color 0.2s;
     -webkit-font-smoothing: antialiased;
   }
 
   a {
-    color: var(--blue);
+    color: var(--accent);
   }
 
   a:focus-visible,
@@ -49,7 +86,7 @@ const GlobalStyles = createGlobalStyle`
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -65,7 +102,7 @@ const GlobalStyles = createGlobalStyle`
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--blue);
+    color: var(--accent);
     margin: 0 0 12px;
   }
 
@@ -77,29 +114,23 @@ const GlobalStyles = createGlobalStyle`
     line-height: 1;
     text-decoration: none;
     padding: 15px 24px;
-    border-radius: 4px;
+    border-radius: 8px;
     border: 1px solid transparent;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
   }
 
   .btn-primary {
-    background: var(--blue);
-    color: #fff;
-    &:hover { background: var(--blue-dark); color: #fff; }
+    background: var(--accent);
+    color: var(--on-accent);
+    &:hover { background: var(--accent-hover); color: var(--on-accent); }
   }
 
   .btn-outline {
-    background: var(--paper);
+    background: transparent;
     color: var(--ink);
-    border-color: var(--ink);
-    &:hover { background: var(--ink); color: #fff; }
-  }
-
-  .btn-accent {
-    background: var(--orange);
-    color: #fff;
-    &:hover { background: #9A3412; color: #fff; }
+    border-color: var(--line-strong);
+    &:hover { border-color: var(--accent); color: var(--ink); }
   }
 
   .sr-only {

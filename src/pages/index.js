@@ -1,25 +1,28 @@
 import React from "react"
-import Hero from "../components/blueprint/Hero"
-import VendorStrip from "../components/blueprint/VendorStrip"
-import Services from "../components/blueprint/Services"
-import About from "../components/blueprint/About"
-import CtaBand from "../components/blueprint/CtaBand"
+import Hero from "../components/sections/Hero"
+import VendorStrip from "../components/sections/VendorStrip"
+import Services from "../components/sections/Services"
+import About from "../components/sections/About"
+import CtaBand from "../components/sections/CtaBand"
 import Contact from "../components/Contact/contact"
 import brand from "../constants/brand"
 
 const services = [
   {
     title: "Network & Wi-Fi",
+    icon: "network",
     text:
       "LAN, WAN and SD-WAN design. Switching, routing and VLANs. Wi-Fi surveys and rollout, multi-site and ISP migrations.",
   },
   {
     title: "Firewall & Security",
+    icon: "shield",
     text:
       "Firewall design and hardening, site-to-site and remote access VPN, zero-trust segmentation and network security assessments.",
   },
   {
     title: "Cloud & Identity",
+    icon: "identity",
     text:
       "Azure and AWS networking, Microsoft 365 and Okta migrations, Active Directory and Azure AD, PowerShell automation.",
   },
