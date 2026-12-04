@@ -1,13 +1,17 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
-  <a href="https://thestartup.netlify.app">
-    <img alt="TechXpert Logo" src="/src/images/TechXpert-Logo2.png" width="200" />
-  </a>
+  <img alt="TechXpert Logo" src="src/images/TechXpert-Logo2.png" width="200" />
 </p>
-<h1 align="center">
-  Tech Expert 
-</h1>
+<h1 align="center">TechXpert</h1>
 
+Website for TechXpert, IT support and consulting for homes and small businesses.
 
-<!-- AUTO-GENERATED-CONTENT:END -->
-"# Techproject" 
+Built with [Gatsby](https://www.gatsbyjs.com/), based on the open source [startup](https://github.com/bagseye/startup) template (MIT).
+
+## Local development
+
+```sh
+npm install
+npm run develop
+```
+
+The site runs at http://localhost:8000. `npm run build` creates the production build in `public/`.

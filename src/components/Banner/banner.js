@@ -54,7 +54,7 @@ const Banner = () => {
             variants={variants}
             transition={{ ease: "easeOut", duration: 0.8, delay: 1.5 }}
           >
-            Here to help you find the best solution to your technology needs. Including installation, repair <span>&#38;</span> troubleshooting all types of issues on computer and servers. 
+            Here to help you find the best solution to your technology needs. Including installation, repair <span>&#38;</span> troubleshooting for computers, networks and servers.
           </motion.p>
           <Link to="about" smooth={true} duration={500}>
             <span className="sr-only">Jump to about</span>

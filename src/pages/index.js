@@ -14,7 +14,7 @@ import perk2Img from "../images/piggy-bank.svg"
 import perk3Img from "../images/friendly-staff.svg"
 
 import { IconContext } from "react-icons"
-import { MdDone, MdClear } from "react-icons/md"
+import { MdDone } from "react-icons/md"
 
 const HomePage = () => {
   return (
@@ -22,8 +22,8 @@ const HomePage = () => {
       <Banner />
       <TextBlock
         id="about"
-        title="Developing a new business is never easy, but Startup is here to help"
-        paragraph="With a super-fast Gatsby powered website you have the perfect platform to get your idea off the ground. Its the perfect template to help turn your idea into a reality."
+        title="Reliable IT support without the guesswork"
+        paragraph="TechXpert helps homes and small businesses keep their technology running. From a single laptop that won't boot to a full office network, we find the problem, fix it, and explain what we did in plain language."
       >
         <Link to="perks" smooth={true} duration={500}>
           <Button label="Tell Me More" cta="Tell Me More!" />
@@ -31,35 +31,33 @@ const HomePage = () => {
       </TextBlock>
       <TextBlockImg
         id="perks"
-        title="We have the tools to help you suceed"
-        subtitle="Startup is perfect for helping to to start and grow your business. As
-          you begin to gain new clients and expand you will see the benefits of
-          a super-fast Gatsby website"
+        title="Hands-on experience you can count on"
+        subtitle="Years of work with enterprise networks, firewalls and servers, applied to the problems your business deals with every day."
       >
         <div className="flex-container trio-block">
           <Perk
             img={perk1Img}
-            alt="Super fast speed increases"
-            title="Speedy"
-            content="Super-fast response times ensure your business is not affected"
+            alt="Fast response"
+            title="Fast"
+            content="Quick response times so a tech problem doesn't stall your day"
           />
           <Perk
             img={perk2Img}
-            alt="Great savings to be made"
-            title="Affordable"
-            content="A choice of packages to suit every business type and size"
+            alt="Clear, fair pricing"
+            title="Fair pricing"
+            content="Clear quotes up front, with options for one-off fixes or ongoing support"
           />
           <Perk
             img={perk3Img}
-            alt="Super fast speed increases"
-            title="Friendly"
-            content="Advisors who are available 24/7, all with exprt knowledge"
+            alt="Friendly expert support"
+            title="Straight answers"
+            content="Expert help explained in plain language, without the jargon"
           />
         </div>
       </TextBlockImg>
       <Packages
-        title="Our Packages"
-        para="Choose the perfect solution for you. With benefits to suit all budgets Startup can offer amazing value and expert advice"
+        title="Our Services"
+        para="Pick what fits. Every engagement starts with a free conversation about what you need."
       >
         <IconContext.Provider
           value={{
@@ -68,80 +66,81 @@ const HomePage = () => {
             style: { verticalAlign: "middle", marginRight: "5px" },
           }}
         >
-          <Package title="Standard">
+          <Package title="On-Demand">
             <ul>
               <li>
-                <MdDone />1 User
+                <MdDone />
+                Computer and laptop repair
               </li>
               <li>
                 <MdDone />
-                1GB Storage
+                Software troubleshooting
               </li>
-              <li className="linethrough">
-                <MdClear color="red" />
-                Dedicated Advisor
+              <li>
+                <MdDone />
+                Virus and malware cleanup
               </li>
-              <li className="linethrough">
-                <MdClear color="red" />
-                24/7 Support
+              <li>
+                <MdDone />
+                Remote or on-site visits
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="I want this" cta="I want this!" />
+              <Button label="Request support" cta="Get help" />
             </Link>
           </Package>
-          <Package title="Hyper" active={true}>
+          <Package title="Business IT Care" active={true}>
             <ul>
               <li>
                 <MdDone />
-                24/7 Support
+                Monitoring and maintenance
               </li>
               <li>
                 <MdDone />
-                Dedicated Advisor
+                Priority response
               </li>
               <li>
                 <MdDone />
-                Unlimited Storage
+                Backups and security updates
               </li>
               <li>
                 <MdDone />
-                Unlimited Users
+                One point of contact for all your IT
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="I want this" cta="I want this!" />
+              <Button label="Ask about Business IT Care" cta="Let's talk" />
             </Link>
           </Package>
-          <Package title="Super">
+          <Package title="Projects">
             <ul>
               <li>
                 <MdDone />
-                10 Users
+                Office network design and setup
               </li>
               <li>
                 <MdDone />
-                500GB Storage
+                Wi-Fi, switching and firewalls
               </li>
               <li>
                 <MdDone />
-                Advice Support
+                Server setup and migration
               </li>
-              <li className="linethrough">
-                <MdClear color="red" />
-                Dedicated Advisor
+              <li>
+                <MdDone />
+                Network security reviews
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="I want this" cta="I want this!" />
+              <Button label="Plan a project" cta="Plan a project" />
             </Link>
           </Package>
         </IconContext.Provider>
       </Packages>
       <Contact
         id="contact"
-        title="Contact Startup today and see how we can help your business grow"
-        subtitle="Every second counts when you're looking to get your new business started. Drop Startup a message and one of our representatives will be in contact"
+        title="Tell us what's going on"
+        subtitle="Describe the problem or project and we'll get back to you, usually within one business day."
       />
     </>
   )

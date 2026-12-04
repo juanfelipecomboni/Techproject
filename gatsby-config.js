@@ -15,7 +15,7 @@ module.exports = {
     author: "Juan Felipe Comboni",
     authorSite: "",
     image: "",
-    twitterUsername: "@twitter",
+    twitterUsername: "",
   },
   plugins: [
     {
