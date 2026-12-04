@@ -1,11 +1,12 @@
 import React from "react"
 import styled from "styled-components"
 import { socialMenuItems } from "../constants/menu-items"
+import brand from "../constants/brand"
 
 const Footer = () => (
   <FooterStyles>
     <div className="container row">
-      <span>&copy; {new Date().getFullYear()} TechXpert · Houston, Texas</span>
+      <span>&copy; {new Date().getFullYear()} {brand.name} · {brand.location}</span>
       <ul>
         {socialMenuItems.map(item => (
           <li key={item.name}>

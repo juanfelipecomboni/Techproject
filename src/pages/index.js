@@ -5,6 +5,7 @@ import Services from "../components/blueprint/Services"
 import About from "../components/blueprint/About"
 import CtaBand from "../components/blueprint/CtaBand"
 import Contact from "../components/Contact/contact"
+import brand from "../constants/brand"
 
 const services = [
   {
@@ -29,13 +30,13 @@ const facts = [
   { label: "Rollouts", value: "30+ sites deployed" },
   { label: "Platforms", value: "Cisco, Fortinet, Meraki, Palo Alto, Juniper" },
   { label: "Languages", value: "English and Spanish" },
-  { label: "Based in", value: "Houston, Texas" },
+  { label: "Based in", value: brand.location },
 ]
 
 const HomePage = () => (
   <>
     <Hero
-      eyebrow="Network architecture · Houston, TX"
+      eyebrow={`Network architecture · ${brand.locationShort}`}
       title="Network infrastructure designed, built and secured by an engineer who runs it."
       lead="Network infrastructure architecture, firewall security and cloud migrations for businesses that can't afford downtime. Se habla español."
       primaryCta={{ href: "#contact", label: "Request a quote" }}
@@ -69,7 +70,7 @@ const HomePage = () => (
       facts={facts}
     >
       <p>
-        TechXpert designs and deploys enterprise-grade networks for businesses
+        {brand.name} designs and deploys enterprise-grade networks for businesses
         with real uptime requirements. I handle the architecture, the build and
         the cutover, so your network works the first time and stays that way.
       </p>

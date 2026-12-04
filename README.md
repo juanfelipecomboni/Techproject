@@ -14,4 +14,6 @@ npm install
 npm run develop
 ```
 
+To rename the business, edit `src/constants/brand.js`, replace the logo in `src/images/`, and update the name in this README and `package.json`.
+
 The site runs at http://localhost:8000. `npm run build` creates the production build in `public/`.

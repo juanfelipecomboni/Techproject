@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import styled from "styled-components"
 import { mainMenuItems } from "../constants/links"
+import brand from "../constants/brand"
 
 const Navbar = ({ Logo }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -10,7 +11,7 @@ const Navbar = ({ Logo }) => {
     <NavStyles>
       <div className="container bar">
         <a href="#top" className="brand" onClick={close}>
-          <img src={Logo} alt="TechXpert home" width="150" height="38" />
+          <img src={Logo} alt={`${brand.name} home`} width="150" height="38" />
         </a>
 
         <button
