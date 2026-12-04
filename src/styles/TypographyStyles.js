@@ -1,52 +1,40 @@
 import { createGlobalStyle } from "styled-components"
-import "@fontsource/gothic-a1"
+import "@fontsource/ibm-plex-sans/400.css"
+import "@fontsource/ibm-plex-sans/500.css"
+import "@fontsource/ibm-plex-sans/600.css"
+import "@fontsource/ibm-plex-sans/700.css"
+import "@fontsource/ibm-plex-mono/400.css"
+import "@fontsource/ibm-plex-mono/500.css"
 
 const TypographyStyles = createGlobalStyle`
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 900;
-    line-height: 1.4;
+  h1, h2, h3, h4 {
+    color: var(--ink);
+    font-weight: 700;
+    margin: 0;
   }
 
-  h1,
+  h1 {
+    font-size: clamp(2.25rem, 5vw, 3.375rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
   h2 {
-    font-size: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -1px;
-    margin: 1rem 0;
-
-    @media (min-width: 768px) {
-      font-size: 1.6rem;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 1080px) {
-      font-size: 2rem;
-    }
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.3125rem;
+    line-height: 1.3;
   }
 
   p {
     font-size: 1rem;
-    line-height: 1.45;
-    margin: 1rem 0;
-
-    @media (min-width: 768px) {
-      font-size: 1.1rem;
-    }
-
-    @media (min-width: 1080px) {
-      font-size: 1.2rem;
-      line-height: 1.4;
-    }
+    line-height: 1.6;
+    color: var(--body);
+    margin: 0;
   }
 `
 export default TypographyStyles

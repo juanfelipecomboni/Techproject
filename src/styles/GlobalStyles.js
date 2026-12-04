@@ -1,117 +1,118 @@
 import { createGlobalStyle } from "styled-components"
 
+// Blueprint theme tokens. Change colors and fonts here, not in components.
 const GlobalStyles = createGlobalStyle`
-:root {
-    --heavyWeight: 900;
-    --transMed: 0.3s;
-    --transSlow: 0.5s;
-    --black: #1f1f1f;
-    --charcoal: #3e3e3e;
-    --primaryColor: #f441a5;
-    --serif: "Playfair Display", serif;
-    --sansSerif: "Gothic A1", sans-serif;
-    --h1: 2rem;
-    --h2: 1.8rem;
-    --h3: 1.5rem;
-    --h4: 1.25rem;
-    --h5: 1.15rem;
-    --h6: 1rem;
-    --footerMenuItem: 0.85rem;
-    --para: 1rem;
-    --spacing: 1rem;
+  :root {
+    --ink: #0B1F3A;          /* headings, dark sections */
+    --body: #3A4A60;         /* paragraph text */
+    --muted: #5A6B82;        /* labels, footer */
+    --line: #DCE2EA;         /* section dividers */
+    --line-strong: #C9D2DE;  /* card borders */
+    --paper: #FFFFFF;
+    --paper-alt: #F6F8FB;
+    --grid: #E3E8F0;         /* blueprint grid lines */
+    --blue: #1F5FD6;         /* primary actions, links */
+    --blue-dark: #174BAD;
+    --orange: #C2410C;       /* accent, AA-safe on white */
+    --on-dark: #B9C6D8;      /* body text on navy */
 
-    @media (min-width: 768px) {
-      --h1: 2.6rem;
-      --h2: 2.4rem;
-      --h3: 1.75rem;
-      --h4: 1.5rem;
-      --h5: 1.25rem;
-      --h6: 1.1rem;
-      --footerMenuItem: 1rem;
-      --para: 1.1rem;
-    }
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
 
-    @media (min-width: 1200px) {
-      --h1: 3rem;
-      --h2: 2.8rem;
-      --h3: 2rem;
-      --h4: 1.75rem;
-      --h5: 1.35rem;
-      --para: 1.15rem;
-    }
+    --radius: 6px;
+    --container: 1160px;
   }
 
-* {
+  * {
     box-sizing: border-box;
-}
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* keep anchors clear of the sticky header */
+  }
 
-body {
-  font-family: "Gothic A1", sans-serif;
-    color: #fff;
-    /* background-color: #060c21; */
-    background: linear-gradient(45deg, #060c21, #0d0139);
-}
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
 
+  a {
+    color: var(--blue);
+  }
 
-  .content-container {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .container {
+    max-width: var(--container);
     margin: 0 auto;
-    width: 100%;
-    max-width: 500px;
-
-    @media (min-width: 1080px) {
-      max-width: 650px;
-    }
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
-  .flex-container {
-    display: flex;
-
-    &.trio-block {
-      flex-direction: column;
-      justify-content: center;
-
-      @media (min-width: 992px) {
-        flex-direction: row;
-      }
-    }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 12px;
   }
 
-  .section-padding {
-    padding: 100px 30px;
+  .btn {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    padding: 15px 24px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
   }
 
-  .text-center {
-    text-align: center;
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    &:hover { background: var(--blue-dark); color: #fff; }
+  }
+
+  .btn-outline {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--ink);
+    &:hover { background: var(--ink); color: #fff; }
+  }
+
+  .btn-accent {
+    background: var(--orange);
+    color: #fff;
+    &:hover { background: #9A3412; color: #fff; }
   }
 
   .sr-only {
     border: 0 !important;
-    clip: rect(1px, 1px, 1px, 1px) !important; /* 1 */
-    -webkit-clip-path: inset(50%) !important;
-    clip-path: inset(50%) !important; /* 2 */
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    clip-path: inset(50%) !important;
     height: 1px !important;
     margin: -1px !important;
     overflow: hidden !important;
     padding: 0 !important;
     position: absolute !important;
     width: 1px !important;
-    white-space: nowrap !important; /* 3 */
-  }
-
-  .sr-only-focusable:focus,
-  .sr-only-focusable:active {
-    clip: auto !important;
-    -webkit-clip-path: none !important;
-    clip-path: none !important;
-    height: auto !important;
-    margin: auto !important;
-    overflow: visible !important;
-    width: auto !important;
-    white-space: normal !important;
+    white-space: nowrap !important;
   }
 `
 export default GlobalStyles

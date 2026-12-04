@@ -5,20 +5,17 @@ import Footer from "./Footer"
 import Seo from "../components/Seo/seo"
 import GlobalStyles from "../styles/GlobalStyles"
 import TypographyStyles from "../styles/TypographyStyles"
-import Logo from "../images/TechXpert-Logo2.png"
+import Logo from "../images/TechXpert-Logo2.png" // keep in sync with brand.logoFile
 
-const Layout = ({ children }) => {
-  return (
-    <>
-      <Seo />
-      <GlobalStyles />
-      <TypographyStyles />
-      <Navbar Logo={Logo} />
-      <div className="layout">{children}</div>
-      <Footer Logo={Logo} />
-
-    </>
-  )
-}
+const Layout = ({ children }) => (
+  <>
+    <Seo />
+    <GlobalStyles />
+    <TypographyStyles />
+    <Navbar Logo={Logo} />
+    <main id="top">{children}</main>
+    <Footer />
+  </>
+)
 
 export default Layout

@@ -1,182 +1,135 @@
 import React, { useState } from "react"
-import { mainMenuItems } from "../constants/links"
 import styled from "styled-components"
+import { mainMenuItems } from "../constants/links"
+import brand from "../constants/brand"
 
 const Navbar = ({ Logo }) => {
-  const [isOpen, setNav] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const close = () => setIsOpen(false)
 
-  const toggleNav = () => {
-    setNav(isOpen => !isOpen)
-  }
   return (
     <NavStyles>
-      <div className="masthead flex-container">
-        <img src={Logo} alt="Tech Xpert logo" />
+      <div className="container bar">
+        <a href="#top" className="brand" onClick={close}>
+          <img src={Logo} alt={`${brand.name} home`} width="150" height="38" />
+        </a>
+
         <button
-          className={isOpen ? "toggle-btn toggle-btn-active" : "toggle-btn"}
+          className={isOpen ? "toggle open" : "toggle"}
           type="button"
-          onClick={toggleNav}
-          aria-label="Menu Button"
+          onClick={() => setIsOpen(open => !open)}
+          aria-label="Menu"
+          aria-expanded={isOpen}
+          aria-controls="main-nav"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
-      </div>
-      <ul className={isOpen ? "nav-links show-nav" : "nav-links"}>
-        {mainMenuItems.map((item, index) => {
-          return (
-            <li key={index}>
-              <a href={`#${item.text}`}>{item.text}</a>
+
+        <ul id="main-nav" className={isOpen ? "links show" : "links"}>
+          {mainMenuItems.map(item => (
+            <li key={item.href}>
+              <a href={item.href} onClick={close}>
+                {item.text}
+              </a>
             </li>
-          )
-        })}
-      </ul>
+          ))}
+          <li>
+            <a href="#contact" className="btn btn-primary" onClick={close}>
+              Request a quote
+            </a>
+          </li>
+        </ul>
+      </div>
     </NavStyles>
   )
 }
 
-export const NavStyles = styled.nav`
+const NavStyles = styled.header`
   position: sticky;
-  z-index: 10;
   top: 0;
-  width: 100%;
-  left: 0;
-  right: 0;
-  display: flex;
-  padding: 1rem;
-  box-sizing: border-box;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--line);
 
-  .masthead {
-    z-index: 3;
-    width: 100%;
-    justify-content: space-between;
-
-    img {
-      width: 90px;
-
-      @media (min-width: 768px) {
-        width: 100px;
-      }
-
-      @media (min-width: 1200px) {
-        width: 120px;
-      }
-    }
-  }
-
-  .nav-links {
+  .bar {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: sticky;
-    text-align: center;
-    background: linear-gradient(45deg, #060c21, #0d0139);
-    margin: 0;
-    height: 100%;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    transform: translateX(100%);
-    transition: 0.3s ease-in;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    position: relative;
+  }
+
+  .brand img {
+    display: block;
+    width: 150px;
+    height: auto;
+  }
+
+  .links {
     list-style: none;
-    padding-left: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 28px;
 
-    li {
-      list-style: none;
-      font-size: 1.25rem;
-      font-weight: 400;
-      margin-left: 0;
-      padding: 0.75rem 0;
-      a {
-        text-decoration: none;
-        text-transform: capitalize;
-
-        color: #fff;
-        transition: 0.3s;
-
-        &.active {
-          color: Orange; 
-        }
-      }
-      &:hover {
-        cursor: pointer;
-        a {
-          color: var(--primaryColor);
-          
-        }
-        
-      }
-    }
-
-    &.show-nav {
-      transform: translateX(0%);
+    a:not(.btn) {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      &:hover { color: var(--blue); }
     }
   }
 
-  .toggle-btn {
-    width: 40px;
-    height: 40px;
-    padding: 5px;
-    background-color: transparent;
-    border: none;
+  .toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    padding: 10px;
+    cursor: pointer;
 
     span {
       display: block;
-      width: 30px;
       height: 2px;
-      background-color: #fff;
-      transition: 0.2s ease-in;
-
-      &:nth-child(1) {
-        transform: translateY(-5px);
-      }
-
-      &:nth-child(3) {
-        transform: translateY(5px);
-      }
+      background: var(--ink);
+      margin: 5px 0;
+      transition: transform 0.2s, opacity 0.2s;
     }
 
-    &.toggle-btn-active {
-      span {
-        &:nth-child(1) {
-          transform: translateY(2px) rotate(45deg);
-        }
-
-        &:nth-child(2) {
-          opacity: 0;
-          transform: translateX(-100%);
-        }
-
-        &:nth-child(3) {
-          transform: translateY(-2px) rotate(-45deg);
-        }
-      }
-    }
+    &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    &.open span:nth-child(2) { opacity: 0; }
+    &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
   }
 
-  @media (min-width: 992px) {
-    .masthead {
-      flex-direction: column;
-      justify-content: center;
-    }
+  @media (max-width: 860px) {
+    .toggle { display: block; }
 
-    .toggle-btn {
+    .links {
       display: none;
-    }
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 24px 20px;
 
-    .nav-links {
-      background: transparent;
-      flex-direction: row;
-      margin-left: auto;
-      position: relative;
-      transform: translateX(0);
-      transition: none;
+      &.show { display: flex; }
 
-      li {
-        margin-left: 1rem;
+      li a:not(.btn) {
+        display: block;
+        padding: 14px 0;
+        font-size: 1.0625rem;
       }
+
+      .btn { display: block; text-align: center; margin-top: 8px; }
     }
   }
 `

@@ -5,10 +5,11 @@
  */
 
 const path = require(`path`)
+const brand = require("./src/constants/brand")
 
 module.exports = {
   siteMetadata: {
-    title: "TechXpert",
+    title: brand.name,
     titleTemplate: "%s | Network Infrastructure Architecture",
     description: "Network infrastructure design, firewall security and cloud migrations for businesses. Cisco, Fortinet, Meraki, Palo Alto. English and Spanish.",
     siteUrl: "https://thestartup.netlify.com",

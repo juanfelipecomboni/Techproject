@@ -1,177 +1,138 @@
 import React from "react"
 import styled from "styled-components"
-import Button from "../Button/button"
 
-const Contact = ({ title, subtitle, id }) => {
-  return (
-    <ContactWrapper id="contact">
-      <div className="content-container">
+// Quote request form, handled by Netlify Forms.
+// Netlify needs data-netlify and the hidden form-name field to detect it at build time.
+const Contact = ({ id = "contact", eyebrow, title, subtitle }) => (
+  <ContactWrapper id={id}>
+    <div className="container inner">
+      <div className="intro">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>
         <p>{subtitle}</p>
-        <form name="contact" netlify>
-          <div className="input-area">
-            <input
-              type="text"
-              name="name"
-              aria-label="Name"
-              required
-              autoComplete="off"
-            />
-            <label className="label-name" for="name">
-              <span className="content-name">Name</span>
-            </label>
-          </div>
-
-          <div className="input-area">
-            <input
-              type="email"
-              name="email"
-              aria-label="Email"
-              required
-              autoComplete="off"
-            />
-            <label className="label-name" for="email">
-              <span className="content-name">Email</span>
-            </label>
-          </div>
-
-          <div className="input-area">
-            <input
-              type="PhoneNumber"
-              name="Phone Number"
-              aria-label="Phone Number"
-              required
-              autoComplete="off"
-            />
-            <label className="label-name" for="PhoneNnumber">
-              <span className="content-name">Phone Number</span>
-            </label>
-          </div>
-
-          <div className="input-area">
-            <textarea
-              type="text"
-              name="message"
-              rows="5"
-              required
-              autoComplete="off"
-              aria-label="Message"
-            />
-            <label className="label-name" for="message">
-              <span className="content-name">Message</span>
-            </label>
-          </div>
-
-          <div className="input-area button-area">
-            <Button label="Send Contact Form" cta="Send" type="submit" />
-          </div>
-        </form>
       </div>
-    </ContactWrapper>
-  )
-}
+
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p className="sr-only">
+          <label>
+            Leave this empty: <input name="bot-field" />
+          </label>
+        </p>
+
+        <div className="row">
+          <Field id="name" label="Name" required autoComplete="name" />
+          <Field id="company" label="Company or school" autoComplete="organization" />
+        </div>
+        <div className="row">
+          <Field id="email" label="Email" type="email" required autoComplete="email" />
+          <Field id="phone" label="Phone (optional)" type="tel" autoComplete="tel" />
+        </div>
+        <div className="field">
+          <label htmlFor="message">What do you need?</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            required
+            placeholder="Sites, number of users, current gear, timeline..."
+          />
+        </div>
+
+        <button className="btn btn-primary" type="submit">
+          Request a quote
+        </button>
+      </form>
+    </div>
+  </ContactWrapper>
+)
+
+const Field = ({ id, label, type = "text", ...rest }) => (
+  <div className="field">
+    <label htmlFor={id}>{label}</label>
+    <input id={id} name={id} type={type} {...rest} />
+  </div>
+)
 
 const ContactWrapper = styled.section`
-  padding: 100px 30px;
+  padding: 88px 0;
 
-  .content-container {
-    width: 100%;
-    margin: 0 auto;
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+  }
+
+  .intro {
+    flex: 1 1 340px;
+    min-width: 0;
 
     h2 {
-      text-align: left;
-      background: -webkit-linear-gradient(135deg, orange 50%, cyan);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-
-      @media (min-width: 768px) {
-        text-align: center;
-      }
-    }
-    p {
-      margin-bottom: 2rem;
-
-      @media (min-width: 768px) {
-        text-align: center;
-      }
+      margin-bottom: 16px;
     }
 
-    form {
-      position: relative;
-      overflow: hidden;
-
-      .input-area {
-        margin-bottom: 40px;
-        position: relative;
-
-        &.button-area {
-          text-align: center;
-          margin-bottom: 0;
-        }
-      }
-
-      input,
-      textarea {
-        height: 100%;
-        font-size: 1rem;
-        letter-spacing: 0.25rem;
-        padding: 20px;
-        display: block;
-        width: 100% !important;
-        border: none;
-        background-color: #0b132e;
-        color: #fff;
-        text-transform: uppercase;
-        position: relative;
-        box-sizing: border-box;
-        outline: none;
-
-        &:focus,
-        &:valid {
-          + .label-name {
-            .content-name {
-              transform: translateY(-25%);
-              font-size: 0.7rem;
-              opacity: 0.2;
-            }
-            &::after {
-              transform: translateX(0%);
-            }
-          }
-        }
-      }
-
-      label {
-        position: absolute;
-        top: 0px;
-        left: 0px;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-
-        &::after {
-          content: "";
-          position: absolute;
-          left: 0px;
-          bottom: -1px;
-          height: 1px;
-          background: -webkit-linear-gradient(135deg, orange 50%, cyan);
-          width: 100%;
-          transform: translateX(-100%);
-          transition: transform 0.3s ease;
-        }
-      }
-
-      .content-name {
-        position: absolute;
-        top: 10px;
-        left: 20px;
-        transition: all 0.3s ease;
-        text-transform: uppercase;
-        letter-spacing: 0.25rem;
-        font-size: 0.8rem;
-      }
+    p:last-child {
+      font-size: 1.0625rem;
     }
+  }
+
+  form {
+    flex: 2 1 520px;
+    min-width: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 20px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 12px 14px;
+
+    &:focus {
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.15);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button {
+    font-family: var(--sans);
   }
 `
 
