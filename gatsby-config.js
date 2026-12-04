@@ -9,8 +9,8 @@ const path = require(`path`)
 module.exports = {
   siteMetadata: {
     title: "TechXpert",
-    titleTemplate: "%s | Savvy in all IT Solutions",
-    description: " Troubleshooting and resolving all your technology needs.",
+    titleTemplate: "%s | Network Infrastructure Architecture",
+    description: "Network infrastructure design, firewall security and cloud migrations for businesses. Cisco, Fortinet, Meraki, Palo Alto. English and Spanish.",
     siteUrl: "https://thestartup.netlify.com",
     author: "Juan Felipe Comboni",
     authorSite: "",

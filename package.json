@@ -1,7 +1,7 @@
 {
   "name": "techxpert",
   "private": true,
-  "description": "TechXpert IT support and consulting website",
+  "description": "TechXpert network infrastructure consulting website",
   "version": "0.1.0",
   "license": "MIT",
   "scripts": {

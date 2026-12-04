@@ -22,8 +22,8 @@ const HomePage = () => {
       <Banner />
       <TextBlock
         id="about"
-        title="Reliable IT support without the guesswork"
-        paragraph="TechXpert helps homes and small businesses keep their technology running. From a single laptop that won't boot to a full office network, we find the problem, fix it, and explain what we did in plain language."
+        title="Network infrastructure designed, built and secured by an engineer who runs it"
+        paragraph="TechXpert designs and deploys enterprise-grade networks for businesses with real uptime requirements. With 10+ years across Cisco, Fortinet, Meraki and Palo Alto, including rollouts across 30+ sites, I handle the architecture, the build and the cutover, so your network works the first time and stays that way. Se habla espanol."
       >
         <Link to="perks" smooth={true} duration={500}>
           <Button label="Tell Me More" cta="Tell Me More!" />
@@ -31,33 +31,33 @@ const HomePage = () => {
       </TextBlock>
       <TextBlockImg
         id="perks"
-        title="Hands-on experience you can count on"
-        subtitle="Years of work with enterprise networks, firewalls and servers, applied to the problems your business deals with every day."
+        title="Built on field-tested experience"
+        subtitle="Multi-site enterprise networks, firewall hardening and large migrations, delivered under real SLAs."
       >
         <div className="flex-container trio-block">
           <Perk
             img={perk1Img}
-            alt="Fast response"
-            title="Fast"
-            content="Quick response times so a tech problem doesn't stall your day"
+            alt="Zero-downtime deployments"
+            title="Zero downtime"
+            content="Planned cutovers and after-hours changes so your business keeps running"
           />
           <Perk
             img={perk2Img}
-            alt="Clear, fair pricing"
-            title="Fair pricing"
-            content="Clear quotes up front, with options for one-off fixes or ongoing support"
+            alt="Multi-vendor expertise"
+            title="Vendor-neutral"
+            content="Cisco, Fortinet, Meraki, Palo Alto and Juniper, matched to your needs and budget"
           />
           <Perk
             img={perk3Img}
-            alt="Friendly expert support"
-            title="Straight answers"
-            content="Expert help explained in plain language, without the jargon"
+            alt="Bilingual support"
+            title="Bilingual"
+            content="Clear communication in English and Spanish, from planning to handoff"
           />
         </div>
       </TextBlockImg>
       <Packages
         title="Our Services"
-        para="Pick what fits. Every engagement starts with a free conversation about what you need."
+        para="Scoped to your environment and quoted per project. Request a quote to get started."
       >
         <IconContext.Provider
           value={{
@@ -66,81 +66,81 @@ const HomePage = () => {
             style: { verticalAlign: "middle", marginRight: "5px" },
           }}
         >
-          <Package title="On-Demand">
+          <Package title="Network & Wi-Fi">
             <ul>
               <li>
                 <MdDone />
-                Computer and laptop repair
+                LAN, WAN, SD-WAN design
               </li>
               <li>
                 <MdDone />
-                Software troubleshooting
+                Switching, routing, VLANs
               </li>
               <li>
                 <MdDone />
-                Virus and malware cleanup
+                Wi-Fi surveys and rollout
               </li>
               <li>
                 <MdDone />
-                Remote or on-site visits
+                Multi-site and ISP migrations
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="Request support" cta="Get help" />
+              <Button label="Request a quote" cta="Request a quote" />
             </Link>
           </Package>
-          <Package title="Business IT Care" active={true}>
+          <Package title="Firewall & Security" active={true}>
             <ul>
               <li>
                 <MdDone />
-                Monitoring and maintenance
+                Firewall design and hardening
               </li>
               <li>
                 <MdDone />
-                Priority response
+                Site-to-site and remote access VPN
               </li>
               <li>
                 <MdDone />
-                Backups and security updates
+                Zero-trust and segmentation
               </li>
               <li>
                 <MdDone />
-                One point of contact for all your IT
+                Network security assessments
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="Ask about Business IT Care" cta="Let's talk" />
+              <Button label="Request a quote" cta="Request a quote" />
             </Link>
           </Package>
-          <Package title="Projects">
+          <Package title="Cloud & Identity">
             <ul>
               <li>
                 <MdDone />
-                Office network design and setup
+                Azure and AWS networking
               </li>
               <li>
                 <MdDone />
-                Wi-Fi, switching and firewalls
+                M365 and Okta migrations
               </li>
               <li>
                 <MdDone />
-                Server setup and migration
+                Active Directory and Azure AD
               </li>
               <li>
                 <MdDone />
-                Network security reviews
+                PowerShell automation
               </li>
             </ul>
             <Link to="contact" smooth={true} duration={500}>
-              <Button label="Plan a project" cta="Plan a project" />
+              <Button label="Request a quote" cta="Request a quote" />
             </Link>
           </Package>
         </IconContext.Provider>
       </Packages>
       <Contact
         id="contact"
-        title="Tell us what's going on"
-        subtitle="Describe the problem or project and we'll get back to you, usually within one business day."
+        title="Planning a network project?"
+        subtitle="Tell me about your environment and what you need. I'll follow up to scope the work and send you a quote."
       />
     </>
   )

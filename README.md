@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">TechXpert</h1>
 
-Website for TechXpert, IT support and consulting for homes and small businesses.
+Website for TechXpert, network infrastructure architecture and security consulting.
 
 Built with [Gatsby](https://www.gatsbyjs.com/), based on the open source [startup](https://github.com/bagseye/startup) template (MIT).
 
